@@ -46,3 +46,10 @@ api.nvim_create_autocmd("BufReadPost", {
     end
   end,
 })
+
+-- Re-equalize window splits when the terminal is resized (e.g. switching
+-- between laptop screen and an external monitor), so layouts don't stay
+-- sized for the previous screen.
+api.nvim_create_autocmd("VimResized", {
+  command = "tabdo wincmd =",
+})
