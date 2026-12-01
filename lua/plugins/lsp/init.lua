@@ -4,7 +4,14 @@ vim.diagnostic.config({
     prefix = '●',
     source = 'if_many',
   },
-  signs = true,
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "󰅚 ",
+      [vim.diagnostic.severity.WARN] = "󰀪 ",
+      [vim.diagnostic.severity.HINT] = "󰌶 ",
+      [vim.diagnostic.severity.INFO] = " ",
+    },
+  },
   underline = true,
   update_in_insert = true,
   severity_sort = true,
@@ -15,13 +22,6 @@ vim.diagnostic.config({
     prefix = '',
   },
 })
-
--- Define diagnostic signs
-local signs = { Error = "󰅚 ", Warn = "󰀪 ", Hint = "󰌶 ", Info = " " }
-for type, icon in pairs(signs) do
-  local hl = "DiagnosticSign" .. type
-  vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
-end
 
 require('mason').setup()
 require('mason-lspconfig').setup()
@@ -34,23 +34,23 @@ capabilities.textDocument.completion.completionItem.resolveSupport = {
 }
 
 local on_attach = function(client, bufnr)
-  local opts = { buffer = bufnr }
-  
+  local function opts(desc) return { buffer = bufnr, desc = desc } end
+
   -- Navigation
-  vim.keymap.set('n','gd',vim.lsp.buf.definition,opts)
-  vim.keymap.set('n','gD',vim.lsp.buf.declaration,opts)
-  vim.keymap.set('n','gi',vim.lsp.buf.implementation,opts)
-  vim.keymap.set('n','gr',vim.lsp.buf.references,opts)
-  vim.keymap.set('n','gt',vim.lsp.buf.type_definition,opts)
-  
+  vim.keymap.set('n','gd',vim.lsp.buf.definition,opts('LSP: go to definition'))
+  vim.keymap.set('n','gD',vim.lsp.buf.declaration,opts('LSP: go to declaration'))
+  vim.keymap.set('n','gi',vim.lsp.buf.implementation,opts('LSP: go to implementation'))
+  vim.keymap.set('n','gr',vim.lsp.buf.references,opts('LSP: find references'))
+  vim.keymap.set('n','gt',vim.lsp.buf.type_definition,opts('LSP: go to type definition'))
+
   -- Documentation & Info
-  vim.keymap.set('n','K',vim.lsp.buf.hover,opts)
-  vim.keymap.set('n','<C-k>',vim.lsp.buf.signature_help,opts)
-  
+  vim.keymap.set('n','K',vim.lsp.buf.hover,opts('LSP: hover docs'))
+  vim.keymap.set('n','<C-k>',vim.lsp.buf.signature_help,opts('LSP: signature help'))
+
   -- Code Actions & Refactoring
-  vim.keymap.set('n','<leader>rn',vim.lsp.buf.rename,opts)
-  vim.keymap.set('n','<leader>ca',vim.lsp.buf.code_action,opts)
-  vim.keymap.set('v','<leader>ca',vim.lsp.buf.code_action,opts)
+  vim.keymap.set('n','<leader>rn',vim.lsp.buf.rename,opts('LSP: rename symbol'))
+  vim.keymap.set('n','<leader>ca',vim.lsp.buf.code_action,opts('LSP: code action'))
+  vim.keymap.set('v','<leader>ca',vim.lsp.buf.code_action,opts('LSP: code action'))
   
   -- Auto-import missing imports
   vim.keymap.set('n','<leader>ai',function()
@@ -86,10 +86,10 @@ local on_attach = function(client, bufnr)
   end, { buffer = bufnr, desc = 'Remove unused imports' })
   
   -- Diagnostic navigation
-  vim.keymap.set('n','[d',vim.diagnostic.goto_prev,opts)
-  vim.keymap.set('n',']d',vim.diagnostic.goto_next,opts)
-  vim.keymap.set('n','<leader>d',vim.diagnostic.open_float,opts)
-  vim.keymap.set('n','<leader>dl',vim.diagnostic.setloclist,opts)
+  vim.keymap.set('n','[d',vim.diagnostic.goto_prev,opts('Diagnostics: previous'))
+  vim.keymap.set('n',']d',vim.diagnostic.goto_next,opts('Diagnostics: next'))
+  vim.keymap.set('n','<leader>d',vim.diagnostic.open_float,opts('Diagnostics: show line'))
+  vim.keymap.set('n','<leader>dl',vim.diagnostic.setloclist,opts('Diagnostics: location list'))
   
   -- Enable inlay hints if available (Neovim 0.10+)
   if client.server_capabilities.inlayHintProvider and vim.lsp.inlay_hint then

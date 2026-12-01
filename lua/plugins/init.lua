@@ -21,6 +21,7 @@ require('lazy').setup({
 
   -- LSP + completion
   { 'neovim/nvim-lspconfig' },
+  { 'b0o/schemastore.nvim' },
   { 'williamboman/mason.nvim', config = true },
   { 'williamboman/mason-lspconfig.nvim', dependencies = {'williamboman/mason.nvim'} },
   { 'hrsh7th/nvim-cmp', dependencies = {'hrsh7th/cmp-nvim-lsp','L3MON4D3/LuaSnip'}, config = function() require('plugins.lsp.cmp') end },

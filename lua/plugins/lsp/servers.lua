@@ -1,6 +1,6 @@
 local M = {}
 function M.setup(opts)
-  local servers = { 'lua_ls','ts_ls','eslint','rust_analyzer','gopls','html','jsonls' }
+  local servers = { 'lua_ls','ts_ls','eslint','rust_analyzer','gopls','html','jsonls','yamlls' }
   
   require('mason-lspconfig').setup({ 
     ensure_installed = servers,
@@ -130,6 +130,24 @@ function M.setup(opts)
     elseif server_name == 'jsonls' then
       cfg.filetypes = { 'json', 'jsonc' }
       cfg.root_markers = { '.git' }
+      cfg.settings = {
+        json = {
+          schemas = require('schemastore').json.schemas(),
+          validate = { enable = true },
+        },
+      }
+    elseif server_name == 'yamlls' then
+      cfg.filetypes = { 'yaml', 'yml' }
+      cfg.root_markers = { '.git' }
+      cfg.settings = {
+        yaml = {
+          validate = true,
+          -- Disable yamlls's built-in schema store so SchemaStore.nvim's
+          -- (more up to date, configurable) catalog is used instead.
+          schemaStore = { enable = false, url = '' },
+          schemas = require('schemastore').yaml.schemas(),
+        },
+      }
     end
     
     -- Use native Neovim 0.11+ LSP API
