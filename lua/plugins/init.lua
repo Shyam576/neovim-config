@@ -51,6 +51,15 @@ require('lazy').setup({
   { 'famiu/bufdelete.nvim' },
   { 'sindrets/diffview.nvim', dependencies = {'nvim-tree/nvim-web-devicons'}, cmd = {'DiffviewOpen','DiffviewClose','DiffviewFileHistory'}, config = function() require('plugins.diffview') end },
 
+  -- kubernetes & ops tooling
+  {
+    'ramilito/kubectl.nvim',
+    version = '2.*',
+    dependencies = 'saghen/blink.lib',
+    cmd = { 'Kubectl', 'Kubens', 'Kubectx' },
+    config = function() require('plugins.kubectl') end,
+  },
+
   -- diagnostics / lsp ui
   { 'glepnir/lspsaga.nvim', branch = 'main', config = true },
   { 'folke/trouble.nvim', dependencies = {'nvim-tree/nvim-web-devicons'}, config = true },

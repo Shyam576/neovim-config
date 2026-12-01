@@ -145,3 +145,6 @@ map('n', 'zR', function() require('ufo').openAllFolds() end, opts('Open all fold
 map('n', 'zM', function() require('ufo').closeAllFolds() end, opts('Close all folds'))
 map('n', 'zK', function() require('ufo').peekFoldedLinesUnderCursor() end, opts('Peek folded lines'))
 
+-- Kubernetes (kubectl.nvim) -- :Kubectx / :Kubens remain available as commands
+map('n', '<leader>kk', function() require('kubectl').toggle() end, opts('Kubernetes: toggle'))
+
