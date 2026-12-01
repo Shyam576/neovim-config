@@ -33,6 +33,7 @@ require('lazy').setup({
   { 'kylechui/nvim-surround', config = true },
   { 'lukas-reineke/indent-blankline.nvim', main = 'ibl', config = true },
   { 'stevearc/conform.nvim', config = function() require('plugins.conform') end },
+  { 'mfussenegger/nvim-lint', config = function() require('plugins.lint') end },
   { 'akinsho/toggleterm.nvim', config = function() require('plugins.toggleterm') end },
   
   -- navigation
