@@ -77,6 +77,13 @@ map('n', '<leader>gd', ':DiffviewOpen<CR>', opts('Git: open diff view'))
 map('n', '<leader>gc', ':DiffviewClose<CR>', opts('Git: close diff view'))
 map('n', '<leader>gh', ':DiffviewFileHistory %<CR>', opts('Git: file history'))
 
+-- Lazygit (floating terminal)
+local lazygit_term
+map('n', '<leader>gg', function()
+  lazygit_term = lazygit_term or require('toggleterm.terminal').Terminal:new({ cmd = 'lazygit', direction = 'float', hidden = true })
+  lazygit_term:toggle()
+end, opts('Git: open lazygit'))
+
 -- Telescope keymaps (lazy-loaded)
 map('n', '<leader>ff', function() require('telescope.builtin').find_files() end, opts('Find files'))
 map('n', '<leader>fg', function() require('telescope.builtin').live_grep() end, opts('Live grep'))
