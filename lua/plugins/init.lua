@@ -59,6 +59,7 @@ require('lazy').setup({
     cmd = { 'Kubectl', 'Kubens', 'Kubectx' },
     config = function() require('plugins.kubectl') end,
   },
+  { 'stevearc/overseer.nvim', cmd = { 'OverseerRun', 'OverseerToggle', 'OverseerRestartLast' }, config = function() require('plugins.overseer') end },
 
   -- diagnostics / lsp ui
   { 'glepnir/lspsaga.nvim', branch = 'main', config = true },
