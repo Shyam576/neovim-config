@@ -5,10 +5,12 @@ map('n', '<leader>w', ':w<CR>', opts('Save file'))
 map('n', '<leader>q', ':q<CR>', opts('Quit'))
 map('n', '<leader>e', ':NvimTreeToggle<CR>', opts('Toggle file explorer'))
 
-map('n', '<C-h>', '<C-w>h', opts('Move to left window'))
-map('n', '<C-j>', '<C-w>j', opts('Move to window below'))
-map('n', '<C-k>', '<C-w>k', opts('Move to window above'))
-map('n', '<C-l>', '<C-w>l', opts('Move to right window'))
+-- Window/pane navigation: routed through vim-tmux-navigator so Ctrl-hjkl
+-- crosses seamlessly between nvim splits and tmux panes (see ~/.config/tmux/tmux.conf)
+map('n', '<C-h>', '<cmd>TmuxNavigateLeft<CR>', opts('Window/pane: move left'))
+map('n', '<C-j>', '<cmd>TmuxNavigateDown<CR>', opts('Window/pane: move down'))
+map('n', '<C-k>', '<cmd>TmuxNavigateUp<CR>', opts('Window/pane: move up'))
+map('n', '<C-l>', '<cmd>TmuxNavigateRight<CR>', opts('Window/pane: move right'))
 
 -- Reduce or increase window size (by 5 columns for faster resizing)
 map("n", "<leader>=", "<cmd>vertical resize +5<CR>", opts('Increase window width'))
@@ -38,7 +40,6 @@ map('n', '<leader>fg', function() require('telescope.builtin').live_grep() end, 
 map('n', '<leader>fb', function() require('telescope.builtin').buffers() end, opts('Find buffers'))
 
 map('n', '<leader>f', function() vim.lsp.buf.format({ async = true }) end, opts('Format buffer'))
-map('t', '<Esc>', '<C-\\><C-n>', opts('Exit terminal mode'))
 
 -- Harpoon keymaps
 map('n', '<leader>a', function() require('harpoon'):list():add() end, opts('Harpoon: add file'))

@@ -35,14 +35,14 @@ require('toggleterm').setup({
 
 -- Function to set terminal keymap that works in both normal and terminal mode
 local function set_terminal_keymaps()
-  local opts = {buffer = 0}
-  vim.keymap.set('t', '<esc>', [[<C-\><C-n>]], opts)
-  vim.keymap.set('t', 'jk', [[<C-\><C-n>]], opts)
-  vim.keymap.set('t', '<C-h>', [[<Cmd>wincmd h<CR>]], opts)
-  vim.keymap.set('t', '<C-j>', [[<Cmd>wincmd j<CR>]], opts)
-  vim.keymap.set('t', '<C-k>', [[<Cmd>wincmd k<CR>]], opts)
-  vim.keymap.set('t', '<C-l>', [[<Cmd>wincmd l<CR>]], opts)
-  vim.keymap.set('t', '<C-w>', [[<C-\><C-n><C-w>]], opts)
+  local function opts(desc) return { buffer = 0, desc = desc } end
+  vim.keymap.set('t', 'jk', [[<C-\><C-n>]], opts('Exit terminal mode'))
+  -- routed through vim-tmux-navigator so these also cross into tmux panes at the edge
+  vim.keymap.set('t', '<C-h>', [[<Cmd>TmuxNavigateLeft<CR>]], opts('Window/pane: move left'))
+  vim.keymap.set('t', '<C-j>', [[<Cmd>TmuxNavigateDown<CR>]], opts('Window/pane: move down'))
+  vim.keymap.set('t', '<C-k>', [[<Cmd>TmuxNavigateUp<CR>]], opts('Window/pane: move up'))
+  vim.keymap.set('t', '<C-l>', [[<Cmd>TmuxNavigateRight<CR>]], opts('Window/pane: move right'))
+  vim.keymap.set('t', '<C-w>', [[<C-\><C-n><C-w>]], opts('Exit terminal mode (window prefix)'))
 end
 
 -- Apply keymaps when terminal is opened

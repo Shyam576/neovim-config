@@ -37,6 +37,7 @@ require('lazy').setup({
   
   -- navigation
   { 'ThePrimeagen/harpoon', branch = 'harpoon2', dependencies = {'nvim-lua/plenary.nvim'}, config = function() require('plugins.harpoon') end },
+  { 'christoomey/vim-tmux-navigator', lazy = false }, -- seamless Ctrl-hjkl across tmux panes and nvim splits
 
   -- ui
   { 'nvim-lualine/lualine.nvim', config = function() require('plugins.ui') end },
