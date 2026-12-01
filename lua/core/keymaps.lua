@@ -1,6 +1,44 @@
 local map = vim.keymap.set
 local function opts(desc) return { noremap = true, silent = true, desc = desc } end
 
+-- Font size presets (laptop vs external monitor): nvim has no font control in
+-- terminal mode, so this dispatches per terminal emulator.
+--   Terminal.app: AppleScript can set an arbitrary size directly.
+--   iTerm2: no API to set an arbitrary size; the only scriptable hook is the
+--     SetProfile escape code, which switches to a saved profile. Requires
+--     profiles named "Laptop" and "Monitor" (Preferences > Profiles) with the
+--     font size you want baked into each one.
+--   Ghostty: no scripting/IPC hook exists for this on macOS. Its own
+--     Cmd+=/Cmd+-/Cmd+0 shortcuts are built in by default and need no config.
+-- Continuous +/- isn't implemented here: Terminal.app, iTerm2 and Ghostty all
+-- already bind Cmd+=/Cmd+- natively to that, independent of what's running inside.
+local function set_terminal_app_font_size(size)
+  size = math.max(9, math.min(30, size))
+  vim.fn.system(string.format(
+    [[osascript -e 'tell application "Terminal" to set font size of front window to %d']],
+    size
+  ))
+end
+
+local function set_iterm_profile(name)
+  io.write(string.format('\027]1337;SetProfile=%s\007', name))
+  io.flush()
+end
+
+local function set_font_preset(laptop_size, monitor_size, is_laptop)
+  local term = vim.env.TERM_PROGRAM
+  if term == 'Apple_Terminal' then
+    set_terminal_app_font_size(is_laptop and laptop_size or monitor_size)
+  elseif term == 'iTerm.app' then
+    set_iterm_profile(is_laptop and 'Laptop' or 'Monitor')
+  else
+    vim.notify(
+      (term or 'this terminal') .. ' has no font-size scripting hook; use its built-in Cmd+=/Cmd+-/Cmd+0 shortcuts',
+      vim.log.levels.WARN
+    )
+  end
+end
+
 map('n', '<leader>w', ':w<CR>', opts('Save file'))
 map('n', '<leader>q', ':q<CR>', opts('Quit'))
 map('n', '<leader>e', ':NvimTreeToggle<CR>', opts('Toggle file explorer'))
@@ -17,6 +55,11 @@ map("n", "<leader>=", "<cmd>vertical resize +5<CR>", opts('Increase window width
 map("n", "<leader>-", "<cmd>vertical resize -5<CR>", opts('Decrease window width'))
 map("n", "<leader>+", "<cmd>horizontal resize +3<CR>", opts('Increase window height'))
 map("n", "<leader>_", "<cmd>horizontal resize -3<CR>", opts('Decrease window height'))
+
+-- Font size presets: jump straight to a laptop or external-monitor size
+-- (see dispatcher comment above `set_font_preset` for per-terminal caveats)
+map('n', '<leader>zl', function() set_font_preset(13, 18, true) end, opts('Font size: laptop preset'))
+map('n', '<leader>zm', function() set_font_preset(13, 18, false) end, opts('Font size: monitor preset'))
 
 map('n', '<leader>h', ':bp<CR>', opts('Previous buffer'))
 map('n', '<leader>l', ':bn<CR>', opts('Next buffer'))
