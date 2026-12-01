@@ -195,7 +195,7 @@ Treesitter-based code folding with a nicer fold preview. Files open fully unfold
 
 ### Gitsigns (Git line changes)
 
-Shows changes in the gutter (left side):
+Shows changes in the gutter (left side), with the line number colored to match and a character-level highlight within changed lines:
 
 - Green `+` - Added lines
 - Blue `~` - Modified lines
@@ -209,8 +209,10 @@ Shows changes in the gutter (left side):
 |`<leader>hs`|Stage Hunk|Stage the hunk under cursor|
 |`<leader>hr`|Reset Hunk|Discard changes in the hunk under cursor|
 |`<leader>hu`|Undo Stage Hunk|Unstage the last staged hunk|
-|`<leader>hb`|Toggle Line Blame|Show/hide inline git blame for current line|
+|`<leader>hb`|Toggle Line Blame|Show/hide the always-on inline git blame|
 |`<leader>hd`|Diff This|Diff current buffer against the index|
+
+Inline git blame for the current line now shows automatically (300ms after the cursor settles) — a quick way to tell whether a line is still uncommitted (e.g. fresh AI/agent output) or already committed.
 
 ### Diffview (Review all uncommitted changes)
 
