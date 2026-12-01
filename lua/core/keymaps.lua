@@ -152,4 +152,3 @@ map('n', '<leader>kk', function() require('kubectl').toggle() end, opts('Kuberne
 map('n', '<leader>or', '<cmd>OverseerRun<CR>', opts('Task: run'))
 map('n', '<leader>ot', '<cmd>OverseerToggle<CR>', opts('Task: toggle panel'))
 map('n', '<leader>ol', '<cmd>OverseerRestartLast<CR>', opts('Task: restart last'))
-
