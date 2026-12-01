@@ -8,10 +8,11 @@
 6. Telescope (Fuzzy Finder)
 7. LSP Features
 8. Git Integration
-9. Code Editing
-10. Terminal
-11. Plugin Management
-12. Installed Plugins
+9. Debugging (nvim-dap)
+10. Code Editing
+11. Terminal
+12. Plugin Management
+13. Installed Plugins
 
 ---
 
@@ -236,6 +237,27 @@ Useful for reviewing everything changed across the repo before committing, e.g. 
 |`:Git pull`|Pull from remote|
 
 
+## 🐞 Debugging (nvim-dap)
+
+Debug adapters are wired up for Go (delve), Rust (codelldb) and JS/TS (js-debug-adapter) — the three debuggable languages in our LSP config. Adapters install automatically via `mason-nvim-dap` the first time Neovim starts after `:Lazy sync`.
+
+|Shortcut|Action|Description|
+|---|---|---|
+|`<leader>db`|Toggle Breakpoint|Set/remove a breakpoint on the current line|
+|`<leader>dB`|Conditional Breakpoint|Set a breakpoint with a condition expression|
+|`<leader>dc`|Continue|Start debugging / resume to next breakpoint|
+|`<leader>di`|Step Into|Step into the current function call|
+|`<leader>do`|Step Over|Step over the current line|
+|`<leader>dO`|Step Out|Step out of the current function|
+|`<leader>dr`|Toggle REPL|Open/close the debug console|
+|`<leader>dl`|Run Last|Re-run the last debug configuration|
+|`<leader>dt`|Terminate|Stop the current debug session|
+|`<leader>du`|Toggle UI|Open/close the scopes/stack/watches panels|
+
+The UI (`nvim-dap-ui`) opens automatically when a debug session starts and closes when it ends. Virtual text (`nvim-dap-virtual-text`) shows variable values inline next to each line while stepping.
+
+For Go, use the configurations `nvim-dap-go` registers (debug package, debug test, etc.) when prompted by `<leader>dc`. For Rust, `<leader>dc` prompts for the path to the compiled binary under `target/debug/`. For JS/TS, `<leader>dc` launches the current file under Node by default.
+
 ## ✏️ Code Editing
 
 ### Auto-completion (nvim-cmp)
@@ -406,6 +428,15 @@ Automatically saves your open buffers/layout per project directory on exit.
 ### Folding
 
 - **nvim-ufo** - Treesitter-based code folding with fold preview
+
+### Debugging
+
+- **nvim-dap** - Debug Adapter Protocol client
+- **nvim-dap-ui** - Debugger UI (scopes, stacks, watches, breakpoints, REPL)
+- **nvim-dap-virtual-text** - Inline variable values while debugging
+- **mason-nvim-dap.nvim** - Auto-installs debug adapters via Mason
+- **nvim-dap-go** - Go (delve) adapter + launch configurations
+- **nvim-dap-vscode-js** - JS/TS (js-debug-adapter) adapter + launch configurations
 
 ### Fun & Polish
 

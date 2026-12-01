@@ -69,6 +69,20 @@ require('lazy').setup({
   -- folding
   { 'kevinhwang91/nvim-ufo', dependencies = {'kevinhwang91/promise-async'}, config = function() require('plugins.ufo') end },
 
+  -- debugging (DAP)
+  {
+    'mfussenegger/nvim-dap',
+    dependencies = {
+      'rcarriga/nvim-dap-ui',
+      'nvim-neotest/nvim-nio',
+      'theHamsta/nvim-dap-virtual-text',
+      { 'jay-babu/mason-nvim-dap.nvim', dependencies = { 'williamboman/mason.nvim' } },
+      'leoluz/nvim-dap-go',
+      'mxsdev/nvim-dap-vscode-js',
+    },
+    config = function() require('plugins.dap') end,
+  },
+
   -- {'stevearc/aerial.nvim', dependencies = {'nvim-tree/nvim-web-devicons'}, config = function() require('plugins.aerial')end },
   -- {'dstein64/nvim-scrollview', config = true },
 
